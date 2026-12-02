@@ -46,14 +46,21 @@ jobs:
       - name: Publish GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: >-
-          gh release create "${{ github.ref_name }}"
-          dist/*-mod.zip
-          dist/*-src.zip
-          dist/*-doc.zip
-          dist/*-SHA256SUMS.txt
-          dist/module.json
-          dist/build-report.json
-          --generate-notes
-          --title "${{ github.ref_name }}"
-          --verify-tag
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          assets=(
+            dist/*-mod.zip
+            dist/*-src.zip
+            dist/*-doc.zip
+            dist/*-SHA256SUMS.txt
+            dist/module.json
+            dist/build-report.json
+          )
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" "${assets[@]}" --clobber
+          else
+            gh release create "$RELEASE_TAG" "${assets[@]}" \
+              --generate-notes \
+              --title "$RELEASE_TAG" \
+              --verify-tag
+          fi
