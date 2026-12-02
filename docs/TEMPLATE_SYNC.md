@@ -37,6 +37,9 @@ module-specific documentation, and feature tests are never template-sync
 targets. Module-owned helpers under a managed tree, such as `tools/module/`, are
 preserved because trees are synchronized file by file.
 
+A repository-level `AGENTS.md` is never a sync target. Workspace instructions
+live outside the repositories, so synchronization must not create one.
+
 ## Managed path modes
 
 - `replace`: overwrite a single file.

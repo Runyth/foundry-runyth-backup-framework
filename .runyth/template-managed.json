@@ -58,10 +58,6 @@
     },
     {
       "mode": "replace",
-      "path": "AGENTS.md"
-    },
-    {
-      "mode": "replace",
       "path": "CODE_OF_CONDUCT.md"
     },
     {
